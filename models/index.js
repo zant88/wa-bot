@@ -2,11 +2,21 @@ const { Sequelize } = require('sequelize');
 const path = require('path');
 const fs = require('fs');
 
-// Initialize Sequelize with SQLite
+// Initialize Sequelize with PostgreSQL
 const sequelize = new Sequelize({
-  dialect: 'sqlite',
-  storage: path.join(__dirname, '../database.sqlite'),
-  logging: false
+  dialect: 'postgres',
+  host: process.env.DB_HOST || 'localhost',
+  port: process.env.DB_PORT || 5432,
+  database: process.env.DB_NAME || 'wa_bot_db',
+  username: process.env.DB_USER || 'wa_bot_user',
+  password: process.env.DB_PASSWORD || 'wa_bot_password',
+  logging: false,
+  pool: {
+    max: 5,
+    min: 0,
+    acquire: 30000,
+    idle: 10000
+  }
 });
 
 const db = {};

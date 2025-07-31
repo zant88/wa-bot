@@ -55,6 +55,10 @@ typings/
 .env.local
 .env.production
 
+# Docker
+.dockerignore
+docker-compose.override.yml
+
 # parcel-bundler cache
 .cache
 .parcel-cache
