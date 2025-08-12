@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: wa-bot-postgres-prod
+    environment:
+      POSTGRES_DB: wa_bot_db
+      POSTGRES_USER: wa_bot_user
+      POSTGRES_PASSWORD: wa_bot_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - wa-bot-network
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    container_name: wa-bot-backend-prod
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=wa_bot_db
+      - DB_USER=wa_bot_user
+      - DB_PASSWORD=wa_bot_password
+      - JWT_SECRET=ar0m4
+      - REDIS_URL=redis://redis:6379
+    ports:
+      - "3004:3000"
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./sessions:/app/sessions
+      - ./.wwebjs_cache:/app/.wwebjs_cache
+    networks:
+      - wa-bot-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: wa-bot-redis-prod
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - wa-bot-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  wa-bot-network:
+    driver: bridge

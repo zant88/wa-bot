@@ -48,7 +48,7 @@ export default {
 
   // Axios module configuration: https://go.nuxtjs.dev/config-axios
   axios: {
-    baseURL: process.env.API_URL || 'http://localhost:3000/api',
+    baseURL: process.env.API_URL || 'http://localhost:3004/api',
     credentials: true
   },
 
@@ -102,7 +102,7 @@ export default {
 
   // Environment variables
   publicRuntimeConfig: {
-    apiUrl: process.env.API_URL || 'http://localhost:3000/api',
-    socketUrl: process.env.SOCKET_URL || 'http://localhost:3000'
+    apiUrl: process.env.API_URL || 'http://localhost:3004/api',
+    socketUrl: process.env.SOCKET_URL || 'http://localhost:3004'
   }
 }

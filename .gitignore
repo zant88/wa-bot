@@ -125,3 +125,5 @@ dist/
 # Temporary files
 tmp/
 temp/
+frontend/dist_/
+frontend/dist_/_nuxt/7933235.js

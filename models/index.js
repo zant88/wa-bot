@@ -5,7 +5,7 @@ const fs = require('fs');
 // Initialize Sequelize with PostgreSQL
 const sequelize = new Sequelize({
   dialect: 'postgres',
-  host: process.env.DB_HOST || 'localhost',
+  host: process.env.DB_HOST || 'posgres',
   port: process.env.DB_PORT || 5432,
   database: process.env.DB_NAME || 'wa_bot_db',
   username: process.env.DB_USER || 'wa_bot_user',

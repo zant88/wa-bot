@@ -50,7 +50,8 @@ services:
     container_name: wa-bot-frontend
     environment:
       - NODE_ENV=production
-      - API_URL=http://backend:3000
+      - API_URL=http://localhost:3004/api
+      - SOCKET_URL=http://localhost:3004
     ports:
       - "3005:3000"
     depends_on:

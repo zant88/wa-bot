@@ -13,7 +13,7 @@ const sqliteSequelize = new Sequelize({
 const postgresSequelize = new Sequelize({
   dialect: 'postgres',
   host: process.env.DB_HOST || 'postgres',
-  port: process.env.DB_PORT || 5432
+  port: process.env.DB_PORT || 5432,
   database: process.env.DB_NAME || 'wa_bot_db',
   username: process.env.DB_USER || 'wa_bot_user',
   password: process.env.DB_PASSWORD || 'wa_bot_password',
